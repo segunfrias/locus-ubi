@@ -1,4 +1,4 @@
-# Locus Ubi
+# Locus Ubi (versión beta)
 
 Plataforma para evaluar terrenos y propiedades en Salta, Argentina. Nació como plan de negocios del arquitecto Segundo Frías en la Maestría en Gestión de Proyectos, Obras y Desarrollos Inmobiliarios.
 
