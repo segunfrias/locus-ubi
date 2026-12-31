@@ -1,9 +1,9 @@
 from playwright.sync_api import sync_playwright as P
 from PIL import Image
 er=[];n=0
-MOCK="""window.claude={use:async n=>n!=='sample'?null:(async(h,o)=>{window._h=h;const t=o.tools;const r=t[0].execute({uso:'of',m2_construir:500,presupuesto_usd:400000});window._r=[r,t[1].execute({operacion:'Venta',tipo:'Casa',precio_max:150000}),t[2].execute({barrio:'tres cerritos',destino:'centro'}),t[3].execute({barrio:'Centro'})];o.onText({text:'Buscando',delta:''});await new Promise(r=>setTimeout(r,200));return{text:'Para oficinas de **500 m²**, lo más directo es RM2, CC3 o CC4 (ficha del distrito).\\n- Una opción <b>x</b>\\n- Otra opción\\n\\n¿Qué presupuesto tenés?'}})}"""
+MOCK="""window.claude={use:async n=>n!=='sample'?null:(async(h,o)=>{window._h=h;const t=o.tools;const r=t[0].execute({uso:'of',m2_construir:500,presupuesto_usd:400000});window._r=[r,t[1].execute({operacion:'Venta',tipo:'Casa',precio_max:150000}),t[3].execute({barrio:'tres cerritos',destino:'centro'}),t[4].execute({barrio:'Centro'})];o.onText({text:'Buscando',delta:''});await new Promise(r=>setTimeout(r,200));return{text:'Para oficinas de **500 m²**, lo más directo es RM2, CC3 o CC4 (ficha del distrito).\\n- Una opción <b>x</b>\\n- Otra opción\\n\\n¿Qué presupuesto tenés?'}})}"""
 with P() as p:
-    b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':844});c.add_init_script(MOCK);g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)))
+    b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':844});c.add_init_script(MOCK+open('/home/claude/app/pase_prueba.js').read());g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)))
     def f(nm,full=False):
         global n
         g.wait_for_timeout(200);g.screenshot(path=f'z{n}.png',full_page=full);t=g.inner_text('#app');print(n,nm,g.evaluate('document.documentElement.scrollWidth'),[w for w in('NaN','undefined','null','Infinity') if w in t]);n+=1

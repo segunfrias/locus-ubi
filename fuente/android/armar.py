@@ -6,8 +6,9 @@ A='/home/claude/app/dist';J='/usr/lib/android-sdk/platforms/android-23/android.j
 os.chdir('/home/claude/android')
 h=open(A+'/index.html').read()
 h,n=re.subn(r'<link rel="stylesheet" href="https://fonts.googleapis[^>]*>','<style>'+''.join(f"@font-face{{font-family:Montserrat;font-weight:{w};font-display:block;src:url(f/m{w}.woff2) format('woff2')}}" for w in(400,500,600,700))+'</style><script>window.LOCUS={v:"'+ahora.strftime('%d/%m/%Y, %H:%M')+'"}</script>',h);assert n==1
-for x,y in(("quedan solo en este navegador. Para tenerlos en otros dispositivos, abrí la app con tu cuenta de Claude iniciada.","quedan solo en este celular. Si desinstalás la app, se borran."),("Sin Conexión Con Tu Cuenta","Guardado En Este Celular")):
-    assert x in h,x;h=h.replace(x,y)
+for x,y in(("'Quedan solo en este equipo.'","'Quedan solo en este celular. Si desinstalás la app, se borran.'"),):
+    if x!=y:
+        assert x in h,x;h=h.replace(x,y)
 open('assets/www/index.html','w').write(h)
 for i in('cerro','iglesia'):shutil.copy(f'{A}/img/{i}.jpg','assets/www/img/')
 for w in(400,500,600,700):shutil.copy(f'npm/package/files/montserrat-latin-{w}-normal.woff2',f'assets/www/f/m{w}.woff2')

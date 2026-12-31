@@ -4,6 +4,15 @@ const PROPIEDADES = (() => {
   const A = 'https://www.argenprop.com/casa-en-venta-en-', D = 'https://www.argenprop.com/departamento-en-venta-en-', B = 'https://www.buscainmueble.com/casa-en-venta-en-san-lorenzo-chico-', E = 'https://www.buscainmueble.com/departamento-en-venta-en-', P = 'https://www.platinumbienesraices.com.ar/propiedad/', tc = 'barrio-tres-cerritos-', T = 'Tres Cerritos', L = 'San Lorenzo Chico', C = 'Centro', G = 'Grand Bourg', X = 'A estrenar', n = null;
   const f = (fecha, filas) => filas.map(x => [...x, fecha]);
   return [
+    ...f('2026-12-31', [
+      ['Casa', C, 'Pasaje Mollinedo', 168000, n, n, n, 5, 2, n, n, 'Claudia R. Yazlle Bienes Raíces', A + 'zona-centro-6-ambientes--20845576', 'Más un departamento de 2 dormitorios'],
+      ['Casa', C, 'Av. Entre Ríos y Deán Funes', 330000, n, 351, n, 10, 6, n, n, 'Claudia R. Yazlle Bienes Raíces', A + 'zona-centro-11-ambientes--20926194', 'Dos plantas, la alta sin terminar'],
+      ['Casa', C, 'Pueyrredón 1300', 180000, n, n, n, 2, 1, n, n, 'Claudia R. Yazlle Bienes Raíces', A + 'zona-centro-3-ambientes--20995647', 'Se ofrece para constructores o desarrollo comercial'],
+      ['Casa', C, 'Alto La Loma', 245000, n, n, n, 5, 3, 1, n, 'Claudia R. Yazlle Bienes Raíces', A + 'zona-centro-6-ambientes--21028330', 'Dos plantas'],
+      ['Casa', C, 'Alto La Loma', 250000, n, n, n, 5, 3, 1, n, 'Claudia R. Yazlle Bienes Raíces', A + 'zona-centro-6-ambientes--21013755', 'Dos plantas, con hogar a leña'],
+      ['Casa', G, '', 240000, n, n, n, 3, 3, 2, n, 'Claudia R. Yazlle Bienes Raíces', A + 'barrio-grand-bourg-4-ambientes--21013733', 'Dos plantas, cochera cubierta'],
+      ['Casa', G, '', 170000, n, 170, n, 3, 3, 2, '8 años', 'Claudia R. Yazlle Bienes Raíces', A + 'barrio-grand-bourg-4-ambientes--21013741', 'Dos plantas, calefacción central']
+    ]),
     ...f('2026-12-28', [
       ['Casa', T, 'Los Tilos 100', 130000, n, 145, 250, 3, 2, 2, n, 'Casa Barón Propiedades', A + tc + '4-ambientes--20609117', 'Con quincho'],
       ['Casa', T, 'Crisantemos 100', 179000, n, 300, n, 6, 3, 2, '40 años', 'Platinum Bienes Raíces', A + 'salta-7-ambientes--20941899', 'Dos plantas, segunda rotonda'],

@@ -1,0 +1,30 @@
+/* Ingreso: mail y contraseña, pack y código. La cuenta vive en este equipo: no hay servidor. El código no está escrito acá, solo su huella */
+const PASE='b24aa9bba820c0b9633319b9b8c3687fbdff0dfe3e1e0ef0d219d268b46e22dc';
+const hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function huella(t,sal){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(t),'PBKDF2',false,['deriveBits']);return hx(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(sal),iterations:600000},k,256))}
+let cta=ls.get('cuenta'),dentro=!!ls.get('sesion')&&!!cta,pu=null;
+const pasa1=()=>dentro&&cta?.pase===PASE;
+const guardaCta=()=>{ls.set('cuenta',cta);ls.set('sesion',dentro)};
+const pasoPu=()=>!dentro?(pu?.nueva??!cta?'crear':'entrar'):'pack';
+function pintaPu(){const e=$('#puerta');if(pasa1()){e?.remove();$('#cel').inert=false;return}$('#cel').inert=true;const c=e||document.createElement('section');if(!e){c.id='puerta';document.body.append(c)}
+pu=pu||{mail:cta?.mail||'',plan:cta?.plan||PLANES[0][0]};const p=pasoPu(),cr=p==='crear';
+c.innerHTML=`<div class="puc"><div class="logote">${LOGO}<b>LOCUS UBI</b></div>${p==='pack'?`<div><h1>Elegí Tu Pack</h1><p>Precios beta, a mitad de precio. Un crédito es un terreno evaluado.</p></div><form id="pupack" class="pila" novalidate><fieldset class="packs"><legend class="oc">Packs</legend>${PLANES.map(x=>`<label class="pack"><input type="radio" name="pack" value="${x[0]}" ${pu.plan===x[0]?'checked':''}><span><b>${x[0]}</b><small>${x[1]} · ${x[2]} créditos por mes</small></span><span class="pr"><b>USD ${x[3]}</b><small>+ IVA</small></span></label>`).join('')}</fieldset><label class="campo"><span>¿Tenés Un Código?</span><input id="pucod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Con tu código entrás sin pagar" aria-describedby="puer"></label><p id="puer" class="er" role="alert"></p><button class="btn">Continuar</button></form><button type="button" class="lk" data-pu="salir">Usar Otra Cuenta</button>`
+:`<div><h1>${cr?'Creá Tu Cuenta':'Ingresá'}</h1><p>${cr?'Con tu mail y una contraseña nueva, que no uses en otro lado.':'Con el mail y la contraseña que creaste en este equipo.'}</p></div><form id="pucta" class="pila" novalidate><label class="campo"><span>Mail</span><input id="pumail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(pu.mail)}" aria-describedby="puer"></label><div class="campo"><label for="pucl"><b>Contraseña</b></label><div class="ojo"><input id="pucl" type="password" autocomplete="${cr?'new':'current'}-password" ${cr?'placeholder="8 caracteres o más"':''} aria-describedby="puer"><button type="button" data-pu="ojo" aria-pressed="false">Ver</button></div></div><p id="puer" class="er" role="alert"></p><button class="btn">${cr?'Crear Cuenta':'Ingresar'}</button></form>${cta?`<button type="button" class="lk" data-pu="${cr?'volver':'olvide'}">${cr?'Ya Tengo Cuenta':'Olvidé Mi Contraseña'}</button>`:''}`}<small>Por ahora la cuenta se guarda solo en este equipo.</small></div>`;c.scrollTop=0}
+const erPu=(t,id)=>{$('#puer').textContent=t;if(id)$('#'+id).focus()};
+document.addEventListener('submit',async e=>{const f=e.target;if(!['pucta','pupack'].includes(f.id))return;e.preventDefault();const b=f.querySelector('.btn'),tx=b.textContent;if(b.disabled)return;erPu('');b.disabled=true;b.textContent='Un momento…';const listo=()=>{b.disabled=false;b.textContent=tx};
+try{if(f.id==='pucta'){const mail=$('#pumail').value.trim().toLowerCase(),cl=$('#pucl').value,cr=pasoPu()==='crear';pu.mail=mail;
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){listo();return erPu('Revisá el mail: le falta algo.','pumail')}
+if(cr){if(cl.length<8){listo();return erPu('La contraseña necesita 8 caracteres o más.','pucl')}const sal=hx(crypto.getRandomValues(new Uint8Array(16)));cta={mail,sal,clave:await huella(cl,sal)}}
+else{const h=await huella(cl,cta.sal);if(mail!==cta.mail||h!==cta.clave){listo();return erPu('El mail o la contraseña no coinciden.','pucl')}}
+dentro=true;pu={mail,plan:cta.plan||PLANES[0][0]};guardaCta();pintaPu();if(pasa1())pintar()}
+else{pu.plan=f.querySelector('[name=pack]:checked').value;const c=$('#pucod').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!c){listo();return erPu('El pago todavía no está habilitado. Por ahora se entra con un código personal.','pucod')}
+const h=await huella(c,'locus-ubi-pase-1');if(h!==PASE){listo();return erPu('Ese código no es válido. Revisá letras y números.','pucod')}
+cta={...cta,plan:pu.plan,pase:h};guardaCta();pintaPu();pintar();aviso('Listo, entraste con tu código')}}catch{listo();erPu('Este navegador no permite ingresar de forma segura.')}},true);
+function salirCta(){dentro=false;pu=null;guardaCta();pintaPu()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pu]');if(!b)return;const a=b.dataset.pu;
+if(a==='ojo'){const i=$('#pucl'),v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'Ocultar':'Ver';b.setAttribute('aria-pressed',v)}
+else if(a==='olvide'){pu={...pu,nueva:true};pintaPu();erPu('Creá la cuenta de nuevo y volvé a poner tu código. Tus terrenos guardados no se borran.')}
+else if(a==='volver'){pu={...pu,nueva:false};pintaPu()}
+else if(a==='pack'){delete cta.pase;pu=null;guardaCta();pintaPu()}
+else if(a==='salir')salirCta()});
+V.cuenta=()=>barraT('Tu Cuenta','mas')+`<div class="pad pila"><div class="carta pila"><h2>${esc(cta?.mail||'')}</h2><div class="sub" style="border:0"><span>Pack</span><b>${esc(cta?.plan||'')}</b></div><div class="sub"><span>Acceso</span><b>Con código, sin pago</b></div><small>El mail y la contraseña, cifrada, se guardan solo en este equipo. En otro celular o computadora hay que crear la cuenta de nuevo.</small></div><div class="carta pila"><h3>Tus Terrenos Y Guardados</h3><p>${nube?'Están en tu espacio privado y aparecen en cualquier dispositivo donde abras la app con tu cuenta de Claude.':'Quedan solo en este equipo.'}</p></div><button class="btn sua" data-pu="pack">Cambiar Pack</button><button class="btn" data-pu="salir">Cerrar Sesión</button></div>`;
