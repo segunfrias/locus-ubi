@@ -5,11 +5,11 @@ const Motor = (() => {
   const mediana = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
   const SUP = { tasa: 12.5, costo: 1250, costoFecha: '2026-11-27', venta: 2100, fot: 1.5, vendible: 80, indirectos: 10, comercial: 4, impuestos: 3.5, adquisicion: 6, reventa: 4 };
   const DIMS = [
-    { k: 'identidad', n: 'Identidad Del Lugar', p: 20, subs: [['I1', 'Accesibilidad Y Transporte', 40], ['I2', 'Servicios Y Equipamiento', 40], ['I3', 'Consolidación De La Zona', 20]] },
-    { k: 'normativa', n: 'Normativa', p: 25, subs: [['N1', 'Uso Permitido', 40], ['N2', 'Parámetros Edificables', 30], ['N3', 'Aptitud Ambiental', 20], ['N4', 'Parcela Mínima Y Frente', 10]] },
-    { k: 'economico', n: 'Económico', p: 20, subs: [['E1', 'Precio Relativo', 70], ['E2', 'Relación Suelo Y Construcción', 30]] },
-    { k: 'financiero', n: 'Financiero', p: 25, subs: [['F1', 'VAN Relativo', 40], ['F2', 'TIR', 30], ['F3', 'Robustez', 30]] },
-    { k: 'riesgo', n: 'Riesgo', p: 10, subs: [['R1', 'Consistencia De La Información', 40], ['R2', 'Profundidad De Mercado', 30], ['R3', 'Dominio Y Gravámenes', 30]] }
+    { k: 'identidad', n: 'Identidad del lugar', p: 20, subs: [['I1', 'Accesibilidad y transporte', 40], ['I2', 'Servicios y equipamiento', 40], ['I3', 'Consolidación de la zona', 20]] },
+    { k: 'normativa', n: 'Normativa', p: 25, subs: [['N1', 'Uso permitido', 40], ['N2', 'Parámetros edificables', 30], ['N3', 'Aptitud ambiental', 20], ['N4', 'Parcela mínima y frente', 10]] },
+    { k: 'economico', n: 'Económico', p: 20, subs: [['E1', 'Precio relativo', 70], ['E2', 'Relación suelo y construcción', 30]] },
+    { k: 'financiero', n: 'Financiero', p: 25, subs: [['F1', 'VAN relativo', 40], ['F2', 'TIR', 30], ['F3', 'Robustez', 30]] },
+    { k: 'riesgo', n: 'Riesgo', p: 10, subs: [['R1', 'Consistencia de la información', 40], ['R2', 'Profundidad de mercado', 30], ['R3', 'Dominio y gravámenes', 30]] }
   ];
   function tir(f) {
     const v = r => f.reduce((s, x, i) => s + x / Math.pow(1 + r, i), 0);
@@ -46,6 +46,7 @@ const Motor = (() => {
     // Comparables: mismo barrio, superficie dentro de ±40 %, sin contar el propio aviso
     const nb = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
     x.comps = ok(sup) && sup > 0 ? comps.filter(c => c.id !== d.comp && nb(c.barrio) === nb(d.barrio) && c.m2 >= sup * .6 && c.m2 <= sup * 1.4) : [];
+    x.cercanos = x.comps.length; if (d.amp && x.cercanos < 3) x.comps = d.amp;
     x.med = mediana(x.comps.map(c => c.precio / c.m2));
     // Económico
     if (pm2 && x.comps.length >= 3) { x.r = pm2 / x.med; s.E1 = 100 * clamp((1.15 - x.r) / .3); }
@@ -65,8 +66,8 @@ const Motor = (() => {
     x.pruebas = [];
     if (ok(sup) && ok(d.frente) && ok(d.fondo)) x.pruebas.push({ n: 'superficie', dif: Math.abs(sup - d.frente * d.fondo) / sup });
     if (ok(precio) && ok(d.precio2)) x.pruebas.push({ n: 'precio', dif: Math.abs(precio - d.precio2) / Math.max(precio, d.precio2) });
-    if (x.pruebas.length) s.R1 = 100 * x.pruebas.filter(p => p.dif <= .05).length / x.pruebas.length;
-    if (ok(sup)) s.R2 = 100 * Math.min(1, x.comps.length / 6);
+    if (x.pruebas.length) s.R1 = 100 * x.pruebas.filter(p => p.dif <= .05).length / x.pruebas.length; else if (ok(d.r1)) s.R1 = d.r1;
+    if (ok(sup)) s.R2 = 100 * Math.min(1, x.cercanos / 6);
     set('R3', m(d.dominio, { libre: 100, observaciones: 50, graves: 0 }));
     // Integración
     let cob = 0, pts = 0;
