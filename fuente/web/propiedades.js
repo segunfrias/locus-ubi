@@ -196,6 +196,11 @@ const ALQUILERES = (() => {
   ].map(([tipo, barrio, dir, mon, usd, exp, m2, dorm, ban, coch, estado, inmo, url, det, fecha]) => ({ op: 'Alquiler', mon, tipo, id: 'a' + url.match(/--(\d+)$/)[1], barrio, dir, usd, exp, m2, lote: null, dorm, ban, coch, estado, inmo, url, det, fecha }));
 })();
 PROPIEDADES.push(...TERRENOS_EN_VENTA, ...ALQUILERES);
+// Novedades de cada viernes (novedades.json): avisos nuevos, cambios de precio, fechas y bajas, por id
+const NOVEDADES = {};
+function alDia(a) { const b = new Set(NOVEDADES.bajas || []), c = NOVEDADES.cambios || {}; return a.filter(x => !b.has(x.id)).map(x => c[x.id] ? { ...x, ...c[x.id] } : x) }
+PROPIEDADES.push(...(NOVEDADES.altas || []).map(x => ({ dir: '', exp: null, m2: null, lote: null, frente: null, fondo: null, dorm: null, ban: null, coch: null, estado: null, det: '', sv: '', mon: 'USD', ...x })));
+PROPIEDADES.splice(0, PROPIEDADES.length, ...alDia(PROPIEDADES));
 // Los lotes en venta también alimentan la comparación de precios de terrenos
-if (typeof COMPARABLES !== 'undefined') COMPARABLES.push(...TERRENOS_EN_VENTA.map(t => ({ id: t.id, barrio: t.barrio, ubic: t.dir || t.barrio, m2: t.lote, precio: t.usd, portal: t.inmo, fecha: t.fecha })));
+if (typeof COMPARABLES !== 'undefined') COMPARABLES.push(...PROPIEDADES.filter(t => t.tipo === 'Terreno' && t.op === 'Venta' && t.lote).map(t => ({ id: t.id, barrio: t.barrio, ubic: t.dir || t.barrio, m2: t.lote, precio: t.usd, portal: t.inmo, fecha: t.fecha })));
 if (typeof module !== 'undefined') module.exports = PROPIEDADES;

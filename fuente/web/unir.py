@@ -23,5 +23,8 @@ base=base.replace("const ev=d=>Motor.evaluar(d,comps(),S)","/* Los casos piloto 
 assert 'd.piloto?comps()' in base
 base=base.replace('const ev=d=>','const evb=d=>',1).replace('const pasos=(r,t)','const pasos0=(r,t)',1);det=det.replace('function detalle(','function detalle0(',1)
 assert 'const evb=' in base and 'pasos0=' in base and 'detalle0(' in det
+base=base.replace('fill="#4B7A62"','fill="#F0E8DA" fill-opacity=".3"').replace('#87917F','#F0E8DA')
 s=open('cabeza.html').read()+base+open('vistas.js').read()+open('compr.js').read()+det+form+open('busca.js').read()+open('entorno.js').read()+open('dev.js').read()+open('ident.js').read()+open('padron.js').read()+open('inmos.js').read()+open('puerta.js').read()+open('claves.js').read()+open('auto.js').read()+open('historial.js').read()+open('local.js').read()+open('ia.js').read()+open('cola.js').read().replace("INFORME",inf)
+open('index.html','w').write(s)
+s=s.replace('#D8C9B2','#F0E8DA').replace('#141A17','#202923').replace('#4B7A62','#35473B')
 open('index.html','w').write(s)

@@ -43,6 +43,9 @@ const OPORT=[
 ['Terreno','Ruta 99, camino a Atocha','Atocha',236000,5883,null,44,109,null,'KW Salta',BI+'terreno-en-venta-en-san-lorenzo--19657095','Publicado para logística o galpón. Está en San Lorenzo: confirmar el uso allá','','',"San Lorenzo"],
 ['Terreno','Nexa Parque Logístico','Cerrillos',150000,4912,null,null,null,null,'Domus Bienes Raíces','https://domusbienesraices.com.ar/terreno-venta-cerrillos/9958886','Lote en parque logístico e industrial, municipio de Cerrillos','','','Cerrillos']
 ].map((o,i)=>({id:'o'+(i+1),tipo:o[0],dir:o[1],barrio:o[2],usd:o[3],lote:o[4],m2:o[5],frente:o[6],fondo:o[7],ds:o[8],inmo:o[9],url:o[10],det:o[11]||'',sv:o[12]||'',fecha:o[13]||'2026-12-31',muni:o[14]||'Salta Capital',op:'Venta',mon:'USD',cerr:''}));
+OPORT.splice(0,OPORT.length,...alDia(OPORT));
+const ALDIA=[NOVEDADES.leido||'',...PROPIEDADES.map(p=>p.fecha),...OPORT.map(p=>p.fecha)].sort().pop();
+function locusAvisos(){return[...PROPIEDADES,...OPORT]}
 /* Los lotes ya cargados, con su distrito posible */
 const DSB={Centro:CEN};
 const ITEMS=[...OPORT,...PROPIEDADES.filter(p=>p.tipo==='Terreno'&&p.op==='Venta').map(p=>{const z=ZONAS.find(z=>z[0]===p.barrio);return{...p,tipo:/demoler/i.test(p.det)?'Demoler':'Terreno',ds:p.id==='p20164397'?['CC3']:DSB[p.barrio]||(z&&z[1]==='salta'&&/^(RM|CC|AC)/.test(z[2])?[z[2]]:null),dsa:!!z&&z[2]==='DSA-R6'}})];

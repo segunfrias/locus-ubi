@@ -6,7 +6,7 @@ Plataforma para evaluar terrenos y propiedades en Salta, Argentina. Nació como 
 
 - `app/`: lo que ve el celular. La app instalada busca acá las novedades, con `version.txt`.
 - `LocusUbi.apk`: el instalador.
-- `fuente/`: el código para volver a armarla.
+- `fuente/`: el código para volver a armarla. Los avisos se actualizan los viernes: ver `fuente/ACTUALIZAR.md`.
 
 Los avisos son una muestra de publicaciones de cada inmobiliaria: confirmá precio y disponibilidad. La app orienta y no reemplaza a los organismos ni a un profesional.
 

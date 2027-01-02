@@ -60,9 +60,9 @@ const FUENTES = [
 const COPAIPA = [['Vivienda en 2 plantas', 1438723], ['Edificio', 1663602], ['Galpón de hormigón', 967622], ['Galpón metálico', 948614]];
 const GLOSARIO = [['FOT', 'Factor de Ocupación total: cuántos m² se pueden construir por cada m² de terreno.'], ['FOS', 'Factor de Ocupación del Suelo: qué parte del terreno se puede ocupar en planta baja.'], ['CPUA', 'Código de Planeamiento Urbano Ambiental de Salta Capital: regula usos, alturas y ocupación.'], ['VAN', 'Valor Actual Neto: lo que gana el proyecto en valor de hoy, después de pagar todo y descontar la tasa exigida.'], ['TIR', 'Tasa Interna de Retorno: la rentabilidad anual del proyecto. Conviene si supera la tasa de descuento.'], ['Cobertura', 'Qué parte del análisis tiene datos. Con menos del 70% no se emite una categoría.'], ['Restricción excluyente', 'Uso prohibido, área no apta o parcela que no cumple: no se muestra puntaje.'], ['Certificado de Uso Conforme', 'Documento municipal que dice si un uso se admite en una parcela determinada.'], ['Comparables', 'Avisos de terrenos del mismo barrio y de tamaño similar (±40%).'], ['Método Residual', 'Valor del suelo calculado como lo que vale el producto terminado menos sus costos y la ganancia.'], ['PRAC', 'Plan Regulador del Área Centro: fija los indicadores de la zona patrimonial.']];
 const PLANES = [
-  ['OCULUS', 'Observar para descubrir', 5, '6', '7,26', 'Particulares y compradores', 'Evaluación preliminar: localización, catastro, entorno y servicios, alertas y próximos pasos.', 12],
-  ['TERRA', 'Comprender para invertir', 15, '15', '18,15', 'Inversores', 'Todo OCULUS, más valor de mercado, comparables, VAN, TIR y sensibilidad.', 30],
-  ['URBIS', 'Analizar para proyectar', 45, '37,50', '45,38', 'Arquitectos, ingenieros e inmobiliarias', 'Todo TERRA, más usos, FOS, FOT, alturas y retiros, trazabilidad e informes.', 75],
-  ['LOCUS', 'Integrar para desarrollar', 100, '100', '121,00', 'Desarrolladoras y equipos', 'Todo URBIS, más evaluación en volumen, multiusuario y escenarios de desarrollo.', 200]
+  ['OCULUS', 'Observar para descubrir', 5, '6', '7,26', 'Particulares y compradores', 'Localización, catastro, entorno, servicios y alertas.', 12],
+  ['TERRA', 'Comprender para invertir', 15, '15', '18,15', 'Inversores', 'Todo OCULUS, más valor de mercado, comparables, VAN y TIR.', 30],
+  ['URBIS', 'Analizar para proyectar', 45, '37,50', '45,38', 'Arquitectos, ingenieros e inmobiliarias', 'Todo TERRA, más usos, FOS, FOT, alturas, retiros e informes.', 75],
+  ['LOCUS', 'Integrar para desarrollar', 100, '100', '121,00', 'Desarrolladoras y equipos', 'Todo URBIS, más evaluación en volumen, multiusuario y escenarios.', 200]
 ];
 if (typeof module !== 'undefined') module.exports = { COMPARABLES, PILOTOS };

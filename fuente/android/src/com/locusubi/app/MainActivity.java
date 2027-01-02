@@ -36,7 +36,7 @@ public class MainActivity extends Activity {
         super.onCreate(estado);
         act = new Actualizador(new File(getFilesDir(), "web"), BASE, incluida(), 2);
         web = new WebView(this);
-        web.setBackgroundColor(0xFF35473B);
+        web.setBackgroundColor(0xFF202923);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
